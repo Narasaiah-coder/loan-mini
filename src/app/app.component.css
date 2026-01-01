@@ -1,0 +1,13 @@
+:host { display: block; padding: 16px; font-family: system-ui, sans-serif; }
+.muted { color: #7a7a7a; }
+.loan-row { padding: 8px; margin: 6px 0; background: #fff; border-radius: 6px; }
+.approved { color: #2e7d32; }
+.pending { color: #ef6c00; }
+.rejected { color: #c62828; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.card { background: #fff; padding: 12px; border-radius: 6px; }
+
+.form-row { margin: 8px 0; display: grid; grid-template-columns: 120px 1fr; gap: 8px; }
+.primary { background: #1976d2; color: #fff; border: none; padding: 8px 12px; border-radius: 4px; }
+.approved-total { color: #2e7d32; font-weight: bold; }

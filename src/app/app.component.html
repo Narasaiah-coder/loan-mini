@@ -1,0 +1,112 @@
+<h1>{{ title }}</h1>
+
+<!-- ngSwitch to change views -->
+<div>
+  <button (click)="viewMode='list'">List</button>
+  <button (click)="viewMode='grid'">Grid</button>
+  <button (click)="viewMode='summary'">Summary</button>
+</div>
+
+<section [ngSwitch]="viewMode">
+  <!-- List view -->
+  <div *ngSwitchCase="'list'">
+    <!-- ngIf: show list or empty -->
+    <div *ngIf="loans.length > 0; else empty">
+      <!-- ngFor: render loans -->
+      <div
+        *ngFor="let loan of loans; trackBy: trackByKey"
+        class="loan-row"
+        [appRiskHighlight]="loan.riskLevel"
+      >
+        <!-- ngStyle: highlight large amounts -->
+        <p [ngStyle]="{ 'font-weight': loan.amount >= 500000 ? 'bold' : 'normal' }">
+          {{ loan.customerName }} — ₹{{ loan.amount }}
+        </p>
+
+        <!-- ngClass: status color -->
+        <p [ngClass]="{
+           'approved': loan.status === 'Approved',
+           'pending': loan.status === 'Pending',
+           'rejected': loan.status === 'Rejected'
+         }">
+          Status: {{ loan.status }} ({{ loan.type }} / Risk: {{ loan.riskLevel }})
+        </p>
+      </div>
+    </div>
+
+    <ng-template #empty>
+      <p class="muted">No loans yet. Add one below.</p>
+    </ng-template>
+  </div>
+
+  <!-- Grid view -->
+  <div *ngSwitchCase="'grid'" class="grid">
+    <div
+      *ngFor="let loan of loans; trackBy: trackByKey"
+      class="card"
+      [appRiskHighlight]="loan.riskLevel"
+    >
+      <h3>{{ loan.customerName }}</h3>
+      <p>Amount: ₹{{ loan.amount }}</p>
+      <p>Type: {{ loan.type }}</p>
+      <p>Status: {{ loan.status }}</p>
+    </div>
+  </div>
+
+  <!-- Summary view -->
+  <div *ngSwitchCase="'summary'">
+    <p>Total Loans: {{ loans.length }}</p>
+    <p>High Risk: {{ getHighRiskCount() }}</p>
+    <p>Approved Amount:
+      <span class="approved-total">
+        {{ getApprovedTotal() }}
+      </span>
+    </p>
+  </div>
+
+  <!-- Default -->
+  <p *ngSwitchDefault>Select a view.</p>
+</section>
+
+<hr>
+
+<!-- Simple form with ngModel -->
+<h2>Add Loan</h2>
+<div class="form-row">
+  <label>Customer</label>
+  <input [(ngModel)]="newLoan.customerName" placeholder="e.g., Sunita Reddy" />
+</div>
+
+<div class="form-row">
+  <label>Amount (INR)</label>
+  <input type="number" [(ngModel)]="newLoan.amount" placeholder="e.g., 250000" />
+</div>
+
+<div class="form-row">
+  <label>Type</label>
+  <select [(ngModel)]="newLoan.type">
+    <option value="Home">Home</option>
+    <option value="Car">Car</option>
+    <option value="Personal">Personal</option>
+  </select>
+</div>
+
+<div class="form-row">
+  <label>Status</label>
+  <select [(ngModel)]="newLoan.status">
+    <option value="Pending">Pending</option>
+    <option value="Approved">Approved</option>
+    <option value="Rejected">Rejected</option>
+  </select>
+</div>
+
+<div class="form-row">
+  <label>Risk</label>
+  <select [(ngModel)]="newLoan.riskLevel">
+    <option value="Low">Low</option>
+    <option value="Medium">Medium</option>
+    <option value="High">High</option>
+  </select>
+</div>
+
+<button class="primary" (click)="addLoan()">Add Loan</button>
